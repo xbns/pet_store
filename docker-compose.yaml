@@ -1,0 +1,16 @@
+services:
+  k6-petstore-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: k6-petstore-runner
+    user: "root"
+    environment:
+      - RAMP_UP=30
+      - HOLD_DURATION=60
+      - TEAR_DOWN=30
+      - TARGET_LOAD=0.25
+      - PET_HOST=https://petstore3.swagger.io
+    volumes:
+      - ./reports:/reports
+    command: ["run", "main.js"]
